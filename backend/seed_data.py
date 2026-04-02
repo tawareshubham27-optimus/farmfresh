@@ -93,26 +93,27 @@ async def seed_data():
     await db.subscription_plans.insert_many(plans)
     print(f"✅ Created {len(plans)} subscription plans")
     
-    # Create products
+    # Create products with real images
     products = [
-        # Vegetables
-        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Tomatoes", "category": "vegetable", "unit": "kg", "price": 40, "in_season": True, "stock": 100},
-        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Potatoes", "category": "vegetable", "unit": "kg", "price": 30, "in_season": True, "stock": 150},
-        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Onions", "category": "vegetable", "unit": "kg", "price": 35, "in_season": True, "stock": 120},
-        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Carrots", "category": "vegetable", "unit": "kg", "price": 45, "in_season": True, "stock": 80},
-        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Spinach", "category": "vegetable", "unit": "bunch", "price": 25, "in_season": True, "stock": 60},
-        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Cauliflower", "category": "vegetable", "unit": "pc", "price": 50, "in_season": True, "stock": 40},
+        # Vegetables with images
+        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Fresh Tomatoes", "category": "vegetable", "unit": "kg", "price": 40, "image": "https://images.unsplash.com/photo-1592924802543-809bfeee53fb?w=400", "in_season": True, "stock": 100, "description": "Juicy red tomatoes, freshly harvested"},
+        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Organic Potatoes", "category": "vegetable", "unit": "kg", "price": 30, "image": "https://images.unsplash.com/photo-1579113800032-c38bd7635818?w=400", "in_season": True, "stock": 150, "description": "Farm-fresh organic potatoes"},
+        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Fresh Onions", "category": "vegetable", "unit": "kg", "price": 35, "image": "https://images.unsplash.com/photo-1609126986933-e3c84f19d49c?w=400", "in_season": True, "stock": 120, "description": "Crisp and fresh onions"},
+        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Carrots", "category": "vegetable", "unit": "kg", "price": 45, "image": "https://images.pexels.com/photos/5792479/pexels-photo-5792479.jpeg?w=400", "in_season": True, "stock": 80, "description": "Sweet orange carrots"},
+        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Fresh Spinach", "category": "vegetable", "unit": "bunch", "price": 25, "image": "https://images.unsplash.com/photo-1579113800032-c38bd7635818?w=400", "in_season": True, "stock": 60, "description": "Leafy green spinach"},
+        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Cauliflower", "category": "vegetable", "unit": "pc", "price": 50, "image": "https://images.unsplash.com/photo-1592924802543-809bfeee53fb?w=400", "in_season": True, "stock": 40, "description": "Fresh white cauliflower"},
         
-        # Fruits
-        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Apples", "category": "fruit", "unit": "kg", "price": 120, "in_season": True, "stock": 70},
-        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Bananas", "category": "fruit", "unit": "dozen", "price": 60, "in_season": True, "stock": 100},
-        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Oranges", "category": "fruit", "unit": "kg", "price": 80, "in_season": True, "stock": 90},
+        # Fruits with images
+        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Fresh Apples", "category": "fruit", "unit": "kg", "price": 120, "image": "https://images.unsplash.com/photo-1592558480962-903b06077406?w=400", "in_season": True, "stock": 70, "description": "Crisp sweet apples"},
+        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Ripe Bananas", "category": "fruit", "unit": "dozen", "price": 60, "image": "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=400", "in_season": True, "stock": 100, "description": "Fresh ripe bananas"},
+        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Juicy Oranges", "category": "fruit", "unit": "kg", "price": 80, "image": "https://images.unsplash.com/photo-1498579397066-22750a3cb424?w=400", "in_season": True, "stock": 90, "description": "Sweet juicy oranges"},
+        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Mixed Berries", "category": "fruit", "unit": "pack", "price": 150, "image": "https://images.pexels.com/photos/5864750/pexels-photo-5864750.jpeg?w=400", "in_season": True, "stock": 40, "description": "Fresh mixed berries"},
         
-        # Add-ons
-        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Farm Fresh Eggs", "category": "addon", "unit": "dozen", "price": 90, "in_season": True, "stock": 50},
-        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "A2 Cow Milk", "category": "addon", "unit": "liter", "price": 70, "in_season": True, "stock": 30},
-        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Organic Honey", "category": "addon", "unit": "500g", "price": 350, "in_season": True, "stock": 20},
-        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Fresh Flowers", "category": "addon", "unit": "bunch", "price": 100, "in_season": True, "stock": 25},
+        # Add-ons with images
+        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Farm Fresh Eggs", "category": "addon", "unit": "dozen", "price": 90, "image": "https://images.unsplash.com/photo-1581259987148-bfedae0a55bc?w=400", "in_season": True, "stock": 50, "description": "Free-range farm eggs"},
+        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "A2 Cow Milk", "category": "addon", "unit": "liter", "price": 70, "image": "https://images.unsplash.com/photo-1675850412834-48d406410728?w=400", "in_season": True, "stock": 30, "description": "Pure A2 cow milk"},
+        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Organic Honey", "category": "addon", "unit": "500g", "price": 350, "image": "https://images.unsplash.com/photo-1646834107441-507129033287?w=400", "in_season": True, "stock": 20, "description": "Pure organic honey"},
+        {"product_id": f"prod_{uuid.uuid4().hex[:12]}", "name": "Fresh Flowers", "category": "addon", "unit": "bunch", "price": 100, "image": "https://images.pexels.com/photos/8964258/pexels-photo-8964258.jpeg?w=400", "in_season": True, "stock": 25, "description": "Beautiful fresh flowers"},
     ]
     
     # Clear existing products
