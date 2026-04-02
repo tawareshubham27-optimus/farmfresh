@@ -80,10 +80,13 @@ class Order(BaseModel):
     order_id: str
     user_id: str
     subscription_id: Optional[str] = None
-    items: List[dict]  # {product_id, quantity, price}
+    items: List[dict]  # {product_id, name, quantity, price, unit}
     addons: List[dict] = []
     total_amount: float
     delivery_date: datetime
+    delivery_address: Optional[str] = None
+    phone: Optional[str] = None
+    payment_method: Optional[str] = None
     delivery_status: str = "pending"  # pending, harvesting, packed, out_for_delivery, delivered
     payment_status: str = "pending"
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
