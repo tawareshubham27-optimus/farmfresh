@@ -40,37 +40,37 @@ export default function ProfileScreen() {
       icon: 'person-outline',
       title: 'Edit Profile',
       subtitle: 'Update your personal information',
-      onPress: () => Alert.alert('Coming Soon', 'Profile editing will be available soon'),
+      onPress: () => router.push('/edit-profile'),
     },
     {
       icon: 'location-outline',
       title: 'Delivery Address',
       subtitle: user?.address || 'Add delivery address',
-      onPress: () => Alert.alert('Coming Soon', 'Address management will be available soon'),
+      onPress: () => router.push('/delivery-address'),
     },
     {
       icon: 'card-outline',
       title: 'Payment Methods',
       subtitle: 'Manage your payment methods',
-      onPress: () => Alert.alert('Coming Soon', 'Payment management will be available soon'),
+      onPress: () => Alert.alert('Coming Soon', 'Payment method management will be available soon'),
     },
     {
       icon: 'notifications-outline',
       title: 'Notifications',
       subtitle: 'Manage notification preferences',
-      onPress: () => Alert.alert('Coming Soon', 'Notification settings will be available soon'),
+      onPress: () => router.push('/notifications'),
     },
     {
       icon: 'help-circle-outline',
       title: 'Help & Support',
       subtitle: 'Get help with your orders',
-      onPress: () => Alert.alert('Support', 'Contact: support@farmfresh.com'),
+      onPress: () => Alert.alert('Support', 'Contact us:\nEmail: support@farmfresh.com\nPhone: +91-1234567890'),
     },
     {
       icon: 'document-text-outline',
       title: 'Terms & Privacy',
       subtitle: 'Read our terms and privacy policy',
-      onPress: () => Alert.alert('Coming Soon', 'Terms and privacy will be available soon'),
+      onPress: () => Alert.alert('Legal', 'Terms of Service and Privacy Policy will be available soon'),
     },
   ];
 

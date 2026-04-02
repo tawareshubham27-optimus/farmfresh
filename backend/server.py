@@ -274,6 +274,35 @@ async def get_me(current_user: dict = Depends(get_current_user)):
     """Get current user"""
     return current_user
 
+@api_router.patch("/users/profile")
+async def update_profile(
+    name: Optional[str] = None,
+    phone: Optional[str] = None,
+    address: Optional[str] = None,
+    delivery_zone: Optional[str] = None,
+    current_user: dict = Depends(get_current_user)
+):
+    """Update user profile"""
+    update_data = {}
+    if name:
+        update_data["name"] = name
+    if phone:
+        update_data["phone"] = phone
+    if address:
+        update_data["address"] = address
+    if delivery_zone:
+        update_data["delivery_zone"] = delivery_zone
+    
+    if update_data:
+        await db.users.update_one(
+            {"user_id": current_user["user_id"]},
+            {"$set": update_data}
+        )
+    
+    # Return updated user
+    updated_user = await db.users.find_one({"user_id": current_user["user_id"]}, {"_id": 0})
+    return updated_user
+
 @api_router.post("/auth/logout")
 async def logout(session_token: Optional[str] = Cookie(None)):
     """Logout user"""
