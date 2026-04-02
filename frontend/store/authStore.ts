@@ -1,8 +1,35 @@
 import { create } from 'zustand';
 import * as SecureStore from 'expo-secure-store';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Platform } from 'react-native';
 import axios from 'axios';
 
 const API_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
+
+// Helper functions for secure storage that work on all platforms
+const setSecureItem = async (key: string, value: string) => {
+  if (Platform.OS === 'web') {
+    await AsyncStorage.setItem(key, value);
+  } else {
+    await SecureStore.setItemAsync(key, value);
+  }
+};
+
+const getSecureItem = async (key: string): Promise<string | null> => {
+  if (Platform.OS === 'web') {
+    return await AsyncStorage.getItem(key);
+  } else {
+    return await SecureStore.getItemAsync(key);
+  }
+};
+
+const deleteSecureItem = async (key: string) => {
+  if (Platform.OS === 'web') {
+    await AsyncStorage.removeItem(key);
+  } else {
+    await SecureStore.deleteItemAsync(key);
+  }
+};
 
 interface User {
   user_id: string;
@@ -34,12 +61,17 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   setUser: (user) => set({ user, isAuthenticated: !!user }),
 
   setSessionToken: async (token) => {
-    if (token) {
-      await SecureStore.setItemAsync('session_token', token);
-    } else {
-      await SecureStore.deleteItemAsync('session_token');
+    try {
+      if (token) {
+        await setSecureItem('session_token', token);
+      } else {
+        await deleteSecureItem('session_token');
+      }
+      set({ sessionToken: token });
+    } catch (error) {
+      console.error('Error setting session token:', error);
+      throw error;
     }
-    set({ sessionToken: token });
   },
 
   login: async (sessionToken) => {
@@ -59,7 +91,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
   logout: async () => {
     try {
-      const token = await SecureStore.getItemAsync('session_token');
+      const token = await getSecureItem('session_token');
       if (token) {
         await axios.post(`${API_URL}/api/auth/logout`, {}, {
           headers: { Authorization: `Bearer ${token}` },
@@ -75,7 +107,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
   checkAuth: async () => {
     try {
-      const token = await SecureStore.getItemAsync('session_token');
+      const token = await getSecureItem('session_token');
       if (!token) {
         set({ isLoading: false, isAuthenticated: false });
         return;

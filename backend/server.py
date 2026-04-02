@@ -479,8 +479,8 @@ async def get_admin_stats(admin: dict = Depends(get_admin_user)):
     total_orders = await db.orders.count_documents({})
     total_farmers = await db.farmers.count_documents({"active": True})
     
-    # Revenue calculation (mock)
-    orders = await db.orders.find({}, {"_id": 0}).to_list(1000)
+    # Revenue calculation - optimized query
+    orders = await db.orders.find({}, {"_id": 0, "total_amount": 1}).to_list(1000)
     total_revenue = sum(order.get("total_amount", 0) for order in orders)
     
     return {
