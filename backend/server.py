@@ -100,6 +100,13 @@ class Farmer(BaseModel):
     image: Optional[str] = None
     active: bool = True
 
+class OTPSendRequest(BaseModel):
+    phone: str
+
+class OTPVerifyRequest(BaseModel):
+    phone: str
+    otp: str
+
 # ============= AUTHENTICATION =============
 async def get_current_user(authorization: Optional[str] = Header(None), session_token: Optional[str] = Cookie(None)) -> dict:
     """Validate session and return user data"""
@@ -189,8 +196,9 @@ async def create_session(session_id: str):
     return {"user": user_data, "session_token": session_token}
 
 @api_router.post("/auth/otp/send")
-async def send_otp(phone: str):
+async def send_otp(request: OTPSendRequest):
     """Mock OTP send - will be replaced with real SMS service"""
+    phone = request.phone
     # Generate mock OTP
     otp = "123456"  # Mock OTP for testing
     
@@ -208,8 +216,11 @@ async def send_otp(phone: str):
     return {"message": "OTP sent", "mock_otp": otp}
 
 @api_router.post("/auth/otp/verify")
-async def verify_otp(phone: str, otp: str):
+async def verify_otp(request: OTPVerifyRequest):
     """Verify OTP and create session"""
+    phone = request.phone
+    otp = request.otp
+    
     # Check OTP
     otp_doc = await db.otp_codes.find_one({"phone": phone})
     if not otp_doc or otp_doc["otp"] != otp:
@@ -266,6 +277,16 @@ async def logout(session_token: Optional[str] = Cookie(None)):
     if session_token:
         await db.user_sessions.delete_one({"session_token": session_token})
     return {"message": "Logged out"}
+
+@api_router.get("/auth-callback")
+async def auth_callback():
+    """OAuth callback endpoint for mobile apps"""
+    return {"message": "OAuth callback received"}
+
+@api_router.get("/auth-callback")
+async def auth_callback():
+    """OAuth callback endpoint for mobile apps"""
+    return {"message": "OAuth callback received"}
 
 # ============= SUBSCRIPTION PLANS =============
 @api_router.get("/subscription-plans", response_model=List[SubscriptionPlan])

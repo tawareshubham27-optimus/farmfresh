@@ -28,7 +28,8 @@ export default function LoginScreen() {
     try {
       setLoading(true);
       // REMINDER: DO NOT HARDCODE THE URL, OR ADD ANY FALLBACKS OR REDIRECT URLS, THIS BREAKS THE AUTH
-      const redirectUrl = `${API_URL}/auth-callback`;
+      // Use custom scheme for mobile app OAuth
+      const redirectUrl = Linking.createURL('auth-callback');
       const authUrl = `https://auth.emergentagent.com/?redirect=${encodeURIComponent(redirectUrl)}`;
 
       const result = await WebBrowser.openAuthSessionAsync(authUrl, redirectUrl);
